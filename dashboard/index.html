@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEPESDETECTOR — Clinical Decision Support & Predictive Analytics System</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- SheetJS Excel Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- TOP HEADER / NAVBAR -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+            </div>
+            <div class="brand-titles">
+                <h1>SEPESDETECTOR SEPSIS <span class="accent-text">AI</span></h1>
+                <p>Real-Time Early Warning & Clinical Decision Support System</p>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="dashboard-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Landing & Clinical Workstation
+            </button>
+            <button class="nav-btn" data-tab="report-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Benchmark Report
+            </button>
+            <button class="nav-btn" data-tab="settings-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Controls
+            </button>
+        </nav>
+
+        <div class="header-status">
+            <div class="status-badge live">
+                <span class="dot-pulse"></span>
+                <span>BI-LSTM CHAMPION MODEL (391 FEATURES)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main class="main-container">
+
+        <!-- TAB 1: BEDSIDE DASHBOARD & LANDING CENTER -->
+        <section id="dashboard-tab" class="tab-content active">
+            
+            <!-- HERO LANDING BANNER & UNIFIED DATASET EVALUATOR -->
+            <div class="glass-card hero-landing-card">
+                <div class="hero-banner-content">
+                    <div class="hero-text-side">
+                        <div class="hero-badge">
+                            <span class="sparkle-icon">✨</span>
+                            <span>AI Clinical Decision Support System</span>
+                        </div>
+                        <h2 class="hero-title">Early Sepsis Detection & Patient Analytics</h2>
+                        <p class="hero-subtitle">
+                            Ingest patient ICU hourly observations (.xlsx, .csv, .psv) to compute real-time 391 clinical feature dimensions, BiLSTM risk probabilities, and Integrated Gradients XAI attributions.
+                        </p>
+                    </div>
+
+                    <div class="hero-stats-row">
+                        <div class="stat-pill-card">
+                            <span class="stat-num">40,336</span>
+                            <span class="stat-label">PhysioNet Patients</span>
+                        </div>
+                        <div class="stat-pill-card">
+                            <span class="stat-num">391</span>
+                            <span class="stat-label">Feature Pipeline</span>
+                        </div>
+                        <div class="stat-pill-card">
+                            <span class="stat-num">84.35%</span>
+                            <span class="stat-label">AUROC Accuracy</span>
+                        </div>
+                        <div class="stat-pill-card">
+                            <span class="stat-num">78.48%</span>
+                            <span class="stat-label">Clinical Sensitivity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIFIED SINGLE DATASET UPLOADER CENTER -->
+                <div class="unified-evaluator-box">
+                    <div class="eval-header-flex">
+                        <div>
+                            <h3 class="eval-box-title">Evaluate Patient Dataset</h3>
+                            <p class="sub-text">Upload an Excel file (.xlsx), drop a dataset file, or paste table rows below</p>
+                        </div>
+
+                    </div>
+
+                    <div class="drop-zone-unified" id="file-drop-zone">
+                        <div class="drop-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <div class="drop-text-content">
+                            <p class="main-drop-msg">
+                                Drag & Drop your Excel file (<strong class="highlight-txt">.xlsx / .xls</strong>) or CSV/PSV dataset here
+                            </p>
+                            <p class="sub-drop-msg">
+                                Or <label for="file-input" class="browse-link">browse files on your computer</label>
+                            </p>
+                            <input type="file" id="file-input" accept=".xlsx,.xls,.xlsv,.xlsm,.psv,.csv,.json,.tsv,.txt" hidden>
+                            <span class="file-name-display" id="uploaded-file-name">No dataset loaded</span>
+                        </div>
+                    </div>
+
+                    <!-- COLLAPSIBLE PASTE TEXT AREA -->
+                    <div class="paste-toggle-area">
+                        <button type="button" class="btn-text-toggle" onclick="togglePasteArea()">
+                            <span>📋 Or click here to paste cells copied directly from Excel (Ctrl+C)</span>
+                            <span id="paste-toggle-icon">▼</span>
+                        </button>
+                        <div id="paste-input-wrapper" class="paste-wrapper hidden">
+                            <textarea id="excel-paste-input" class="excel-textarea" placeholder="Paste tab-separated or comma-separated Excel cells here (e.g. HR  O2Sat  Temp  MAP  Resp  Lactate)..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="eval-actions">
+                        <button type="button" class="btn primary-btn btn-hero-action" onclick="submitUnifiedInput()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Analyze & Predict Sepsis Risk
+                        </button>
+                    </div>
+
+                    <!-- VALIDATION ERROR ALERT CONTAINER -->
+                    <div id="eval-error-alert" class="eval-error-banner hidden"></div>
+                </div>
+
+            </div>
+
+            <!-- RISK OVERVIEW & CLINICAL DECISION SUPPORT ROW -->
+            <div class="hero-grid">
+                
+                <!-- SEPSIS RISK SCORE GAUGE -->
+                <div class="glass-card risk-gauge-card">
+                    <h2 class="card-title">BiLSTM Model Prediction</h2>
+                    <div class="gauge-container">
+                        <svg class="gauge-svg" viewBox="0 0 200 200">
+                            <circle class="gauge-bg" cx="100" cy="100" r="80"></circle>
+                            <circle id="gauge-fill" class="gauge-fill" cx="100" cy="100" r="80" stroke-dasharray="502" stroke-dashoffset="502"></circle>
+                        </svg>
+                        <div class="gauge-center">
+                            <div id="risk-score-value" class="risk-score-num">0.0%</div>
+                            <div id="risk-score-label" class="risk-level-badge level-low">SAFE CONTROL</div>
+                        </div>
+                    </div>
+                    <div class="gauge-meta">
+                        <div class="meta-item">
+                            <span>Selected Model</span>
+                            <strong id="model-name-val">BiLSTM (391 Features)</strong>
+                        </div>
+                        <div class="meta-item">
+                            <span>Evaluated Hours</span>
+                            <strong id="obs-count-val">12 Hours</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLINICAL ALERT & DECISION SUPPORT PANEL -->
+                <div class="glass-card alert-support-card">
+                    <div class="card-header-flex">
+                        <h2 class="card-title">Clinical Decision Support</h2>
+                        <span id="alert-priority-tag" class="priority-tag tag-normal">STABLE</span>
+                    </div>
+
+                    <div id="alert-banner" class="alert-banner banner-normal">
+                        <div class="banner-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="banner-text">
+                            <h3 id="alert-title">Normal Physiological Profile</h3>
+                            <p id="alert-desc">Sepsis risk probability is within safe baseline thresholds. Continue standard ICU protocol monitoring.</p>
+                        </div>
+                    </div>
+
+                    <div class="recommendations-box">
+                        <h3>Recommended Clinical STAT Actions:</h3>
+                        <ul id="recommendations-list">
+                            <li>Maintain continuous vital telemetry monitoring.</li>
+                            <li>Re-evaluate laboratory measurement panels at next scheduled draw.</li>
+                        </ul>
+                    </div>
+
+                    <div class="vitals-quick-pills">
+                        <div class="pill"><span class="pill-label">HR</span> <strong id="pill-hr">80 bpm</strong></div>
+                        <div class="pill"><span class="pill-label">SpO2</span> <strong id="pill-spo2">98%</strong></div>
+                        <div class="pill"><span class="pill-label">MAP</span> <strong id="pill-map">85 mmHg</strong></div>
+                        <div class="pill"><span class="pill-label">Resp</span> <strong id="pill-resp">18 rpm</strong></div>
+                        <div class="pill"><span class="pill-label">Temp</span> <strong id="pill-temp">37.0 °C</strong></div>
+                        <div class="pill"><span class="pill-label">WBC</span> <strong id="pill-wbc">7.5 k/µL</strong></div>
+                        <div class="pill"><span class="pill-label">Lactate</span> <strong id="pill-lactate">1.1 mmol/L</strong></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- EASY-TO-UNDERSTAND VISUAL GRAPHS GRID -->
+            <div class="charts-grid-4">
+                
+                <!-- GRAPH 1: SEPSIS RISK PROGRESION TIMELINE -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Graph 1: Hourly Sepsis Risk Trajectory</h3>
+                            <p class="sub-text">Continuous risk score evolution across evaluated patient stay hours</p>
+                        </div>
+                        <div class="legend-badges">
+                            <span class="badge risk-line">BiLSTM Risk</span>
+                            <span class="badge thresh-line">Critical (70%)</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="riskTimelineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- GRAPH 2: HEMODYNAMIC & RESPIRATORY TRENDS -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Graph 2: Vital Signs Telemetry Trends</h3>
+                            <p class="sub-text">Track physiological deterioration (HR, MAP, Resp, Temp, SpO2)</p>
+                        </div>
+                        <div class="vital-toggles">
+                            <button class="v-toggle active" data-vital="HR">HR</button>
+                            <button class="v-toggle active" data-vital="MAP">MAP</button>
+                            <button class="v-toggle active" data-vital="Resp">Resp</button>
+                            <button class="v-toggle" data-vital="Temp">Temp</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="vitalsTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- GRAPH 3: KEY CLINICAL BIOMARKERS STATUS PANELS -->
+                <div class="glass-card chart-card biomarker-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Graph 3: Critical Sepsis Biomarkers Status</h3>
+                            <p class="sub-text">Key lab indicators & cardiovascular shock risk factors</p>
+                        </div>
+                        <span class="xai-badge">Lab & Organ Markers</span>
+                    </div>
+
+                    <div class="biomarkers-list-grid">
+                        <!-- Lactate Progress Bar -->
+                        <div class="biomarker-item">
+                            <div class="bio-info">
+                                <span class="bio-name">Serum Lactate</span>
+                                <span id="bio-val-lactate" class="bio-val">1.1 mmol/L</span>
+                                <span id="bio-tag-lactate" class="bio-tag normal">Normal (< 2.0)</span>
+                            </div>
+                            <div class="bio-bar-bg">
+                                <div id="bio-fill-lactate" class="bio-bar-fill normal" style="width: 22%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- WBC Progress Bar -->
+                        <div class="biomarker-item">
+                            <div class="bio-info">
+                                <span class="bio-name">WBC Count</span>
+                                <span id="bio-val-wbc" class="bio-val">7.5 k/µL</span>
+                                <span id="bio-tag-wbc" class="bio-tag normal">Normal (4.5–11.0)</span>
+                            </div>
+                            <div class="bio-bar-bg">
+                                <div id="bio-fill-wbc" class="bio-bar-fill normal" style="width: 35%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Shock Index Bar -->
+                        <div class="biomarker-item">
+                            <div class="bio-info">
+                                <span class="bio-name">Shock Index (HR / SBP)</span>
+                                <span id="bio-val-shock" class="bio-val">0.67</span>
+                                <span id="bio-tag-shock" class="bio-tag normal">Normal (< 0.7)</span>
+                            </div>
+                            <div class="bio-bar-bg">
+                                <div id="bio-fill-shock" class="bio-bar-fill normal" style="width: 44%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pulse Pressure Bar -->
+                        <div class="biomarker-item">
+                            <div class="bio-info">
+                                <span class="bio-name">Pulse Pressure (SBP - DBP)</span>
+                                <span id="bio-val-pp" class="bio-val">40 mmHg</span>
+                                <span id="bio-tag-pp" class="bio-tag normal">Normal (30–50)</span>
+                            </div>
+                            <div class="bio-bar-bg">
+                                <div id="bio-fill-pp" class="bio-bar-fill normal" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRAPH 4: INTEGRATED GRADIENTS FEATURE ATTRIBUTION -->
+                <div class="glass-card chart-card xai-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Graph 4: Integrated Gradients Top Risk Drivers</h3>
+                            <p class="sub-text">Top clinical features driving BiLSTM sepsis prediction</p>
+                        </div>
+                        <span class="xai-badge">Captum Integrated Gradients</span>
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas id="xaiBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- GRAPH 5: ORGAN SYSTEM RADAR -->
+                <div class="glass-card chart-card" style="grid-column: 1 / -1;">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Graph 5: Organ System Health Radar</h3>
+                            <p class="sub-text">Current physiological state mapped across major organ systems (Cardiovascular, Respiratory, etc.)</p>
+                        </div>
+                        <span class="xai-badge">Multi-Organ Status</span>
+                    </div>
+                    <div class="chart-wrapper" style="height: 350px;">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CLINICAL SUMMARY REPORT -->
+            <div class="glass-card full-report-card" id="clinical-summary-report-container" style="display: none; margin-top: 2rem;">
+                <div class="report-header">
+                    <div>
+                        <h2>Complete Clinical Analysis Report</h2>
+                        <p class="sub-text">Generated Sepsis Evaluation Summary for Doctor Review</p>
+                    </div>
+                    <button class="btn secondary-btn" onclick="window.print()">Print Report</button>
+                </div>
+                <div class="report-section" id="clinical-summary-content" style="white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.6;">
+                    <!-- Javascript will populate this -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 2: PROJECT BENCHMARK REPORT -->
+        <section id="report-tab" class="tab-content">
+            <div class="glass-card full-report-card">
+                <div class="report-header">
+                    <div>
+                        <h2>SEPESDETECTOR — Architecture & Leaderboard Benchmark Report</h2>
+                        <p class="sub-text">Complete Validation Performance & Technical Pipeline (391 Feature Network)</p>
+                    </div>
+                    <button class="btn secondary-btn" onclick="window.print()">Print Report</button>
+                </div>
+
+                <div class="report-section">
+                    <h3>1. Executive Summary & Clinical Impact</h3>
+                    <p>Sepsis is a life-threatening organ dysfunction caused by a dysregulated host response to infection. In intensive care units (ICUs), every hour of delayed clinical recognition significantly increases mortality risk. **SEPESDETECTOR** is a state-of-the-art Clinical Decision Support System trained on 40,336 ICU patients (1.55M hourly records) from the PhysioNet 2019 Challenge dataset. The system engineered **391 clinical features** and trained deep temporal neural networks to issue alerts hours before clinical manifestation.</p>
+                </div>
+
+                <div class="report-metrics-grid">
+                    <div class="metric-card">
+                        <span class="m-title">Unique Patients</span>
+                        <strong class="m-val">40,336</strong>
+                        <span class="m-sub">Cohort A & B Dataset</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="m-title">Feature Dimensions</span>
+                        <strong class="m-val">391</strong>
+                        <span class="m-sub">Vitals, Labs, Slopes, Sparsity</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="m-title">BiLSTM AUROC</span>
+                        <strong class="m-val">0.8435</strong>
+                        <span class="m-sub">Test Partition Performance</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="m-title">Clinical Sensitivity</span>
+                        <strong class="m-val">78.48%</strong>
+                        <span class="m-sub">+13.5% over XGBoost Baseline</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: CONTROLS & THRESHOLDS -->
+        <section id="settings-tab" class="tab-content">
+            <div class="glass-card settings-card">
+                <h2 class="card-title">System Thresholds & Alert Rules Configuration</h2>
+                
+                <div class="settings-form-grid">
+                    <div class="setting-item">
+                        <label>Critical Risk Alert Threshold: <strong id="thresh-critical-val">70%</strong></label>
+                        <input type="range" id="thresh-critical" min="50" max="90" value="70" oninput="updateSettingsUI()">
+                        <p class="sub-text">Triggers STAT Critical Sepsis Warning & Rapid Response Team protocols</p>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Moderate Warning Threshold: <strong id="thresh-warning-val">40%</strong></label>
+                        <input type="range" id="thresh-warning" min="20" max="60" value="40" oninput="updateSettingsUI()">
+                        <p class="sub-text">Triggers elevated telemetry monitoring frequency & repeat lab panels</p>
+                    </div>
+                </div>
+
+                <button class="btn primary-btn" style="margin-top: 1.5rem;" onclick="saveSettings()">Save Configuration</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom JS Script -->
+    <script src="app.js"></script>
+</body>
+</html>

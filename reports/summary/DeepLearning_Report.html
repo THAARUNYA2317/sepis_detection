@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THAARU Sepsis AI — Deep Learning Evaluation Report</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 950px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        h1 { color: #0f766e; font-size: 28px; border-bottom: 3px solid #0f766e; padding-bottom: 10px; margin-top: 0; }
+        h2 { color: #0f766e; font-size: 20px; margin-top: 30px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        .meta { color: #475569; font-style: italic; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { text-align: left; padding: 12px; border: 1px solid #cbd5e1; }
+        th { background: #0f766e; color: white; }
+        tr:nth-child(even) { background: #f1f5f9; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>THAARU Sepsis AI — Deep Learning Evaluation Report</h1>
+    <div class="meta">Generated: July 28, 2026</div>
+
+    <h2>1. Executive Summary</h2>
+    <p>This report documents Phase 7: Deep Temporal Learning benchmarks across sequential neural networks compared against our classical tree-based baselines.</p>
+
+    <h2>2. Deep Learning Leaderboard</h2>
+    <table>
+        <tr><th>Model</th><th>Config ID</th><th>Window</th><th>Horizon</th><th>AUROC</th><th>AUPRC</th><th>F1-Score</th><th>Recall (Sens)</th><th>Specificity</th><th>Parameters</th></tr>
+        <tr><td>LSTM</td><td>w12_h0</td><td>12h</td><td>0h</td><td>0.7450</td><td>0.0970</td><td>0.1446</td><td>0.3221</td><td>0.9257</td><td>150,337</td></tr>
+<tr><td>GRU</td><td>w12_h0</td><td>12h</td><td>0h</td><td>0.7764</td><td>0.0947</td><td>0.1422</td><td>0.4381</td><td>0.8880</td><td>112,769</td></tr>
+<tr><td>BiLSTM</td><td>w12_h0</td><td>12h</td><td>0h</td><td>0.7931</td><td>0.0951</td><td>0.1351</td><td>0.5391</td><td>0.8472</td><td>333,441</td></tr>
+<tr><td>Transformer</td><td>w12_h0</td><td>12h</td><td>0h</td><td>0.7888</td><td>0.0987</td><td>0.1029</td><td>0.7106</td><td>0.7129</td><td>92,097</td></tr>
+<tr><td>GRU (Selected)</td><td>w6_h0</td><td>6h</td><td>0h</td><td>0.7675</td><td>0.0828</td><td>0.1066</td><td>0.5665</td><td>0.7884</td><td>112,769</td></tr>
+<tr><td>GRU (Selected)</td><td>w24_h0</td><td>24h</td><td>0h</td><td>0.7922</td><td>0.1157</td><td>0.1551</td><td>0.5480</td><td>0.8398</td><td>112,769</td></tr>
+<tr><td>GRU (Selected)</td><td>w12_h3</td><td>12h</td><td>+3h</td><td>0.7528</td><td>0.0852</td><td>0.1368</td><td>0.4881</td><td>0.8627</td><td>112,769</td></tr>
+<tr><td>GRU (Selected)</td><td>w12_h6</td><td>12h</td><td>+6h</td><td>0.7722</td><td>0.1018</td><td>0.1299</td><td>0.5204</td><td>0.8341</td><td>112,769</td></tr>
+<tr><td>BiLSTM (Final)</td><td>w12_h0</td><td>12h</td><td>0h</td><td>0.7899</td><td>0.1238</td><td>0.1288</td><td>0.5669</td><td>0.8284</td><td>333,441</td></tr>
+<tr><td>BiLSTM (Final)</td><td>w6_h0</td><td>6h</td><td>0h</td><td>0.7898</td><td>0.0936</td><td>0.1144</td><td>0.6268</td><td>0.7821</td><td>333,441</td></tr>
+<tr><td>BiLSTM (Final)</td><td>w24_h0</td><td>24h</td><td>0h</td><td>0.7667</td><td>0.1040</td><td>0.1590</td><td>0.4899</td><td>0.8643</td><td>333,441</td></tr>
+<tr><td>BiLSTM (Final)</td><td>w12_h3</td><td>12h</td><td>+3h</td><td>0.7666</td><td>0.0951</td><td>0.1130</td><td>0.5833</td><td>0.7875</td><td>333,441</td></tr>
+<tr><td>BiLSTM (Final)</td><td>w12_h6</td><td>12h</td><td>+6h</td><td>0.7529</td><td>0.0795</td><td>0.1780</td><td>0.2847</td><td>0.9511</td><td>333,441</td></tr>
+
+    </table>
+
+    <h2>3. Comparative Findings</h2>
+    <ul>
+        <li><b>Attention vs Recurrence:</b> The Transformer model captures global context over sequence history via parallel multi-head attention, whereas BiLSTMs track recurrences.</li>
+        <li><b>Comparison ceiling:</b> High-performance benchmarks directly evaluate deep learning against XGBoost classical baselines.</li>
+    </ul>
+</div>
+</body>
+</html>

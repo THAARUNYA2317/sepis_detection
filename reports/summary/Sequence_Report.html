@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THAARU Sepsis AI — Temporal Sequence Report</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        h1 { color: #0f766e; font-size: 28px; border-bottom: 3px solid #0f766e; padding-bottom: 10px; margin-top: 0; }
+        h2 { color: #0f766e; font-size: 20px; margin-top: 30px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        h3 { color: #334155; font-size: 16px; margin-top: 20px; }
+        .meta { color: #475569; font-style: italic; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { text-align: left; padding: 12px; border: 1px solid #cbd5e1; }
+        th { background: #0f766e; color: white; }
+        tr:nth-child(even) { background: #f1f5f9; }
+        .pass { color: #16a34a; font-weight: bold; }
+        .fail { color: #dc2626; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>THAARU Sepsis AI — Temporal Sequence Report</h1>
+    <div class="meta">Generated: July 28, 2026</div>
+
+    <h2>1. Experiment Dataset Summary</h2>
+    <table>
+        <tr><th>Config</th><th>Window</th><th>Horizon</th><th>Train</th><th>Val</th><th>Test</th><th>Train +Rate</th></tr>
+        <tr><td>w6_h0</td><td>6h</td><td>+0h</td><td>250,711</td><td>54,473</td><td>53,052</td><td>2.23%</td></tr>
+<tr><td>w12_h0</td><td>12h</td><td>+0h</td><td>206,426</td><td>44,982</td><td>43,558</td><td>2.29%</td></tr>
+<tr><td>w24_h0</td><td>24h</td><td>+0h</td><td>125,533</td><td>27,602</td><td>26,181</td><td>2.91%</td></tr>
+<tr><td>w12_h3</td><td>12h</td><td>+3h</td><td>184,765</td><td>40,335</td><td>38,918</td><td>2.37%</td></tr>
+<tr><td>w12_h6</td><td>12h</td><td>+6h</td><td>163,786</td><td>35,808</td><td>34,404</td><td>2.50%</td></tr>
+
+    </table>
+
+    <h2>2. Per-Configuration Details</h2>
+    <h3>w6_h0 — Minimal observation: can 6h detect sepsis?</h3>
+<table>
+<tr><th>Split</th><th>Sequences</th><th>Positive</th><th>Negative</th><th>+Rate</th><th>Imbalance</th></tr>
+<tr><td>Train</td><td>250,711</td><td>5,596</td><td>245,115</td><td>2.23%</td><td>43.8:1</td></tr>
+<tr><td>Validation</td><td>54,473</td><td>1,224</td><td>53,249</td><td>2.25%</td><td>43.5:1</td></tr>
+<tr><td>Test</td><td>53,052</td><td>1,211</td><td>51,841</td><td>2.28%</td><td>42.8:1</td></tr>
+</table>
+<h3>w12_h0 — Standard 12h observation window</h3>
+<table>
+<tr><th>Split</th><th>Sequences</th><th>Positive</th><th>Negative</th><th>+Rate</th><th>Imbalance</th></tr>
+<tr><td>Train</td><td>206,426</td><td>4,720</td><td>201,706</td><td>2.29%</td><td>42.7:1</td></tr>
+<tr><td>Validation</td><td>44,982</td><td>1,080</td><td>43,902</td><td>2.40%</td><td>40.6:1</td></tr>
+<tr><td>Test</td><td>43,558</td><td>1,009</td><td>42,549</td><td>2.32%</td><td>42.2:1</td></tr>
+</table>
+<h3>w24_h0 — Extended observation: does more history help?</h3>
+<table>
+<tr><th>Split</th><th>Sequences</th><th>Positive</th><th>Negative</th><th>+Rate</th><th>Imbalance</th></tr>
+<tr><td>Train</td><td>125,533</td><td>3,657</td><td>121,876</td><td>2.91%</td><td>33.3:1</td></tr>
+<tr><td>Validation</td><td>27,602</td><td>871</td><td>26,731</td><td>3.16%</td><td>30.7:1</td></tr>
+<tr><td>Test</td><td>26,181</td><td>739</td><td>25,442</td><td>2.82%</td><td>34.4:1</td></tr>
+</table>
+<h3>w12_h3 — Early warning: 3-hour advance prediction</h3>
+<table>
+<tr><th>Split</th><th>Sequences</th><th>Positive</th><th>Negative</th><th>+Rate</th><th>Imbalance</th></tr>
+<tr><td>Train</td><td>184,765</td><td>4,373</td><td>180,392</td><td>2.37%</td><td>41.2:1</td></tr>
+<tr><td>Validation</td><td>40,335</td><td>1,005</td><td>39,330</td><td>2.49%</td><td>39.1:1</td></tr>
+<tr><td>Test</td><td>38,918</td><td>924</td><td>37,994</td><td>2.37%</td><td>41.1:1</td></tr>
+</table>
+<h3>w12_h6 — Early warning: 6-hour advance prediction</h3>
+<table>
+<tr><th>Split</th><th>Sequences</th><th>Positive</th><th>Negative</th><th>+Rate</th><th>Imbalance</th></tr>
+<tr><td>Train</td><td>163,786</td><td>4,091</td><td>159,695</td><td>2.50%</td><td>39.0:1</td></tr>
+<tr><td>Validation</td><td>35,808</td><td>946</td><td>34,862</td><td>2.64%</td><td>36.9:1</td></tr>
+<tr><td>Test</td><td>34,404</td><td>857</td><td>33,547</td><td>2.49%</td><td>39.1:1</td></tr>
+</table>
+
+
+    <h2>3. Validation Results</h2>
+    <ul><li><b>w6_h0</b>: <span class="pass">ALL PASSED ✅</span></li>
+<li><b>w12_h0</b>: <span class="pass">ALL PASSED ✅</span></li>
+<li><b>w24_h0</b>: <span class="pass">ALL PASSED ✅</span></li>
+<li><b>w12_h3</b>: <span class="pass">ALL PASSED ✅</span></li>
+<li><b>w12_h6</b>: <span class="pass">ALL PASSED ✅</span></li>
+</ul>
+</div>
+</body>
+</html>
